@@ -1,0 +1,29 @@
+services:
+  xss-web:
+    build: ./xss-web
+    ports:
+      - "5000:5000"
+    networks:
+      - reseau_ctf
+
+  xss-bot:
+    build: ./xss-bot
+    environment:
+      CIBLE: http://xss-web:5000
+      FLAG: CIEL{xss_cookie_vole}
+      INTERVALLE: 15
+    depends_on:
+      - xss-web
+    networks:
+      - reseau_ctf
+
+  xss-collector:
+    build: ./xss-collector
+    ports:
+      - "9000:9000"
+    networks:
+      - reseau_ctf
+
+networks:
+  reseau_ctf:
+    driver: bridge
